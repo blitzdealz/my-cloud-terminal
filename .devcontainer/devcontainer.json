@@ -1,0 +1,31 @@
+{
+    // Name deiner Umgebung
+    "name": "My Archcraft-Style Terminal",
+
+    // Wir nutzen ein Standard-Linux-Image von Microsoft als Basis
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+
+    "features": {
+        // Diese "Feature" installiert automatisch Zsh und "Oh My Zsh" für uns
+        "ghcr.io/devcontainers/features/common-utils:2": {
+            "installZsh": true,
+            "configureZshAsDefaultShell": true
+        }
+    },
+
+    // Befehle, die nach dem Erstellen der Umgebung ausgeführt werden
+    "postCreateCommand": "sudo apt-get update && sudo apt-get install -y neofetch && git clone https://github.com/archcraft-os/archcraft-dots.git ~/archcraft-dots && echo 'neofetch' >> ~/.zshrc",
+    
+    // Persönliche Einstellungen für den VS Code Editor in dieser Umgebung
+    "customizations": {
+        "vscode": {
+            "settings": {
+                // Legt fest, dass das Terminal standardmäßig Zsh verwendet
+                "terminal.integrated.defaultProfile.linux": "zsh"
+            },
+            "extensions": [
+                // Hier könntest du nützliche VS Code Erweiterungen eintragen
+            ]
+        }
+    }
+}
